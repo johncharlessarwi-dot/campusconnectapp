@@ -1691,10 +1691,11 @@ Return ONLY valid JSON:
               }
             );
 
-          const parsed =
-            JSON.parse(
-              response.text.trim()
-            );
+          const responseText = response.text;
+          if (!responseText?.trim()) {
+            throw new Error("Gemini moderation returned no text.");
+          }
+          const parsed = JSON.parse(responseText.trim());
 
           if (
             parsed &&
@@ -1986,10 +1987,11 @@ No explanation.
               }
             );
 
-          const data =
-            parseJsonArray(
-              response.text
-            );
+          const responseText = response.text;
+          if (!responseText?.trim()) {
+            throw new Error("Gemini mock generation returned no text.");
+          }
+          const data = parseJsonArray(responseText);
 
           return res.json({
             status: "ok",
