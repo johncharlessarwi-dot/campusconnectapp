@@ -12,3 +12,13 @@ test('rejects missing, array and primitive bodies', () => {
     assert.equal(isJsonObject(value), false);
   }
 });
+
+test('rejects proxy objects whose prototype inspection throws', () => {
+  const hostile = new Proxy({}, {
+    getPrototypeOf() { throw new Error('untrusted proxy trap'); }
+  });
+  assert.equal(isJsonObject(hostile), false);
+});
+test('rejects null-prototype dictionaries as non-JSON request bodies', () => {
+  assert.equal(isJsonObject(Object.create(null)), false);
+});
