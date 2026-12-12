@@ -10,6 +10,8 @@
 
 # CampusConnect 🇹🇿🎓
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 ### Tanzania's University Super App for Student Communities, Housing, Marketplace, Events, Messaging & AI
 
 CampusConnect is a modern, scalable university ecosystem designed to connect Tanzanian university students, student organizations, landlords, campus communities, and service providers through one centralized digital platform.
